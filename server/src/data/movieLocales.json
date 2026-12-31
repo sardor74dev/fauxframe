@@ -39,7 +39,8 @@
             "Journey",
             "Island",
             "Memory"
-        ]
+        ],
+        "label": "English (USA)"
     },
     "de_DE": {
         "fakerLocales": ["de", "en", "base"],
@@ -81,6 +82,7 @@
             "der Erinnerung",
             "der Dunkelheit",
             "des Traums"
-        ]
+        ],
+        "label": "German (Germany)"
     }
 }

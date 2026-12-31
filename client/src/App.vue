@@ -1,86 +1,139 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import TrailerPlayer from './components/TrailerPlayer.vue'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+import { useMoviesStore } from './stores/movies.js'
 
-const seed = ref('12345')
-const locale = ref('en_US')
-const trailer = ref(null)
-const loading = ref(false)
-const error = ref('')
-const playerKey = ref(0)
+import Toolbar from './components/Toolbar.vue'
+import MovieTable from './components/MovieTable.vue'
+import MovieGallery from './components/MovieGallery.vue'
 
-async function loadTrailer() {
-    loading.value = true
-    trailer.value = null
-    error.value = ''
+const store = useMoviesStore()
 
-    try {
-        const params = new URLSearchParams({
-            seed: seed.value,
-            locale: locale.value
-        })
+const view = ref('table')
 
-        const response = await fetch(
-            `${API_URL}/api/trailers/demo?${params}`
-        )
+function switchView(newView) {
+    if (view.value === newView) return
 
-        if (!response.ok) {
-            throw new Error(`Request failed: ${response.status}`)
-        }
+    view.value = newView
 
-        trailer.value = await response.json()
-        playerKey.value++
-    } catch (err) {
-        error.value = err.message
-    } finally {
-        loading.value = false
-    }
+    store.resetCatalog()
+
+    window.scrollTo(0, 0)
 }
 
-onMounted(loadTrailer)
+function retry() {
+    if (
+        view.value === 'gallery' &&
+        store.movies.length
+    ) {
+        store.loadMore()
+        return
+    }
+
+    store.loadPage(store.page)
+}
+
+onMounted(() => {
+    store.loadPage()
+})
 </script>
 
 <template>
-    <main>
+    <main class="app-container">
         <h1>Fauxframe</h1>
 
-        <div class="toolbar">
-            <input v-model="seed" type="text" placeholder="Seed">
+        <Toolbar />
 
-            <select v-model="locale">
-                <option value="en_US">English (USA)</option>
-                <option value="de_DE">German (Germany)</option>
-            </select>
+        <div class="view-switcher">
+            <button
+                :class="{ active: view === 'table' }"
+                :aria-pressed="view === 'table'"
+                @click="switchView('table')"
+            >
+                Table
+            </button>
 
-            <button @click="loadTrailer" :disabled="loading">
-                Generate Trailer
+            <button
+                :class="{ active: view === 'gallery' }"
+                :aria-pressed="view === 'gallery'"
+                @click="switchView('gallery')"
+            >
+                Gallery
             </button>
         </div>
 
-        <p v-if="loading">Loading...</p>
-        <p v-if="error">{{ error }}</p>
+        <template v-if="view === 'table'">
+            <MovieTable
+                v-if="store.movies.length"
+                :movies="store.movies"
+            />
 
-        <TrailerPlayer
-            v-if="trailer"
-            :key="playerKey"
-            :trailer="trailer"
-        />
+            <div class="pagination">
+                <button
+                    @click="store.previousPage"
+                    :disabled="store.page === 1 || store.loading"
+                >
+                    Previous
+                </button>
+
+                <span>
+                    Page {{ store.page }}
+                </span>
+
+                <button
+                    @click="store.nextPage"
+                    :disabled="store.loading"
+                >
+                    Next
+                </button>
+            </div>
+        </template>
+
+        <MovieGallery v-else />
+
+        <p v-if="store.loading">
+            Loading movies...
+        </p>
+
+        <div v-if="store.error" class="error">
+            <p>{{ store.error }}</p>
+
+            <button @click="retry">
+                Retry
+            </button>
+        </div>
     </main>
 </template>
 
 <style scoped>
-main {
-    max-width: 900px;
-    margin: 40px auto;
+.app-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
     padding: 24px;
+    box-sizing: border-box;
 }
 
-.toolbar {
+.view-switcher {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin: 16px 0 24px;
+}
+
+.view-switcher button.active {
+    background-color: #333;
+    color: white;
+}
+
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.error {
+    color: red;
 }
 </style>

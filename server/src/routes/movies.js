@@ -95,4 +95,15 @@ router.get('/seed', (req, res) => {
     })
 })
 
+router.get('/locales', (req, res) => {
+    const availableLocales = Object.entries(locales).map(
+        ([code, config]) => ({
+            code,
+            label: config.label
+        })
+    )
+
+    res.json(availableLocales)
+})
+
 export default router

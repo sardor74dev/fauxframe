@@ -1,0 +1,140 @@
+import { readFileSync } from 'node:fs'
+
+import {
+    createRng,
+    randomInt,
+    randomItem
+} from '../utils/random.js'
+
+const media = JSON.parse(
+    readFileSync(
+        new URL('../data/mediaManifest.json', import.meta.url),
+        'utf8'
+    )
+)
+
+const animations = [
+    'fade',
+    'zoom',
+    'slide-up',
+    'letter-spacing'
+]
+
+const filters = [
+    'none',
+    'cold',
+    'warm',
+    'monochrome',
+    'dramatic'
+]
+
+const speeds = [0.85, 1, 1.15]
+
+const texts = {
+    en_US: {
+        intros: [
+            'COMING SOON',
+            'THIS FALL',
+            'THIS SUMMER',
+            'THIS WINTER'
+        ],
+        hooks: [
+            'NOTHING IS AS IT SEEMS',
+            'BEYOND THE UNKNOWN',
+            'EVERYTHING WILL CHANGE',
+            'THERE IS NO WAY BACK'
+        ]
+    },
+    de_DE: {
+        intros: [
+            'DEMNÄCHST',
+            'DIESEN HERBST',
+            'DIESEN SOMMER',
+            'DIESEN WINTER'
+        ],
+        hooks: [
+            'NICHTS IST, WIE ES SCHEINT',
+            'JENSEITS DES UNBEKANNTEN',
+            'ALLES WIRD SICH ÄNDERN',
+            'ES GIBT KEIN ZURÜCK'
+        ]
+    }
+}
+
+export function generateTrailer({
+    seed,
+    locale,
+    movieIndex,
+    title
+}) {
+    if (media.length < 3) {
+        throw new Error('At least 3 video clips are required')
+    }
+
+    const rng = createRng(
+        seed,
+        locale,
+        movieIndex,
+        'trailer'
+    )
+
+    const pool = [...media]
+
+    const selectedClips = Array.from({ length: 3 }, () => {
+        const index = randomInt(rng, 0, pool.length - 1)
+
+        return pool.splice(index, 1)[0]
+    })
+
+    const dictionary = texts[locale] || texts.en_US
+
+    const sceneTexts = [
+        randomItem(rng, dictionary.intros),
+        randomItem(rng, dictionary.hooks),
+        title.toUpperCase()
+    ]
+
+    const scenes = selectedClips.map((clip, index) => {
+        const duration = 3
+        const playbackRate = randomItem(rng, speeds)
+
+        const maxStart = Math.max(
+            0,
+            clip.duration - duration * playbackRate
+        )
+
+        const startTime = randomInt(
+            rng,
+            0,
+            Math.floor(maxStart * 100)
+        ) / 100
+
+        return {
+            id: index + 1,
+            clipId: clip.id,
+            videoUrl: clip.path,
+            startTime,
+            startAt: index * duration,
+            duration,
+            playbackRate,
+            text: sceneTexts[index],
+            animation: randomItem(rng, animations),
+            filter: randomItem(rng, filters)
+        }
+    })
+
+    return {
+        version: 1,
+        duration: 9,
+        audioUrl: '/media/audio/fauxframe-dark-01.mp3',
+        scenes,
+        credits: selectedClips.map(clip => ({
+            title: clip.title,
+            author: clip.author,
+            source: clip.source,
+            license: clip.license,
+            licenseUrl: clip.licenseUrl,
+            modifications: clip.modifications
+        }))
+    }
+}

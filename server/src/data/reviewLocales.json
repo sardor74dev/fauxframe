@@ -1,0 +1,46 @@
+{
+    "en_US": {
+        "openings": [
+            "I really enjoyed this movie.",
+            "This film exceeded my expectations.",
+            "An interesting cinematic experience.",
+            "I expected a little more from this movie.",
+            "Definitely worth watching.",
+            "A surprisingly memorable film.",
+            "The movie had its ups and downs.",
+            "I wasn't sure what to expect at first."
+        ],
+        "comments": [
+            "The cinematography was impressive.",
+            "The actors delivered convincing performances.",
+            "The soundtrack created a great atmosphere.",
+            "Some scenes felt unnecessarily long.",
+            "The ending was quite unexpected.",
+            "The pacing could have been better.",
+            "The story kept me engaged until the end.",
+            "The visual style was particularly memorable."
+        ]
+    },
+    "de_DE": {
+        "openings": [
+            "Dieser Film hat mir sehr gut gefallen.",
+            "Der Film hat meine Erwartungen übertroffen.",
+            "Ein interessantes Kinoerlebnis.",
+            "Ich hatte etwas mehr erwartet.",
+            "Auf jeden Fall sehenswert.",
+            "Ein überraschend einprägsamer Film.",
+            "Der Film hatte seine Höhen und Tiefen.",
+            "Anfangs wusste ich nicht, was mich erwartet."
+        ],
+        "comments": [
+            "Die Kameraführung war beeindruckend.",
+            "Die Schauspieler haben überzeugend gespielt.",
+            "Die Filmmusik sorgte für eine tolle Atmosphäre.",
+            "Einige Szenen waren unnötig lang.",
+            "Das Ende war ziemlich unerwartet.",
+            "Das Erzähltempo hätte besser sein können.",
+            "Die Handlung blieb bis zum Ende spannend.",
+            "Der visuelle Stil blieb besonders in Erinnerung."
+        ]
+    }
+}

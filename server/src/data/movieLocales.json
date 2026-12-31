@@ -1,0 +1,86 @@
+{
+    "en_US": {
+        "fakerLocales": ["en_US", "en", "base"],
+        "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Drama",
+            "Horror",
+            "Mystery",
+            "Science Fiction",
+            "Thriller",
+            "Romance",
+            "Fantasy"
+        ],
+        "titlePatterns": [
+            "The Last {word}",
+            "Beyond the {word}",
+            "Into the {word}",
+            "Echoes of the {word}",
+            "Return to the {word}",
+            "The Forgotten {word}",
+            "The Silent {word}",
+            "Shadows of the {word}"
+        ],
+        "titleWords": [
+            "Horizon",
+            "Storm",
+            "Empire",
+            "Night",
+            "World",
+            "City",
+            "Frontier",
+            "Ocean",
+            "Valley",
+            "Kingdom",
+            "Dream",
+            "Signal",
+            "Journey",
+            "Island",
+            "Memory"
+        ]
+    },
+    "de_DE": {
+        "fakerLocales": ["de", "en", "base"],
+        "genres": [
+            "Action",
+            "Abenteuer",
+            "Komödie",
+            "Drama",
+            "Horror",
+            "Mystery",
+            "Science-Fiction",
+            "Thriller",
+            "Romanze",
+            "Fantasy"
+        ],
+        "titlePatterns": [
+            "Das Geheimnis {word}",
+            "Jenseits {word}",
+            "Im Schatten {word}",
+            "Das Echo {word}",
+            "Am Ende {word}",
+            "Die Rückkehr {word}",
+            "Die Farbe {word}",
+            "Die Stimme {word}"
+        ],
+        "titleWords": [
+            "der Nacht",
+            "der Stille",
+            "des Horizonts",
+            "des Sturms",
+            "der Stadt",
+            "der Wüste",
+            "des Winters",
+            "der Zukunft",
+            "der Vergangenheit",
+            "des Meeres",
+            "der Insel",
+            "des Königreichs",
+            "der Erinnerung",
+            "der Dunkelheit",
+            "des Traums"
+        ]
+    }
+}

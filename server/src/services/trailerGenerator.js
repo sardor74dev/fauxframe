@@ -64,6 +64,7 @@ const texts = {
 export function generateTrailer({
     seed,
     locale,
+    page = 1,
     movieIndex,
     title
 }) {
@@ -74,6 +75,7 @@ export function generateTrailer({
     const rng = createRng(
         seed,
         locale,
+        page,
         movieIndex,
         'trailer'
     )

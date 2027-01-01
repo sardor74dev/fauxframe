@@ -58,6 +58,6 @@ app.get('/api/trailers/demo', (req, res) => {
     res.json(trailer)
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`Fauxframe API is running on port ${PORT}`)
 })

@@ -119,23 +119,82 @@ function createTextAnimation(scene) {
         duration: 0.3
     }, scene.duration - 0.3)
     const video = videoElements[activeIndex.value]
-    timeline.fromTo(
-        video,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.25 },
-        0
-    )
+    const zoom = scene.zoom || {
+        from: 1,
+        to: 1
+    }
+
+    const transitionIn = scene.transitionIn || 'fade'
+    const transitionOut = scene.transitionOut || 'fade'
+    const transitionDuration = 0.25
+    const fullFrame = 'inset(0% 0% 0% 0%)'
+
+    timeline.set(video, {
+        opacity: 1,
+        scale: zoom.from,
+        clipPath: fullFrame,
+        transformOrigin: 'center center'
+    }, 0)
+
     timeline.to(video, {
-        opacity: 0,
-        duration: 0.25
-    }, scene.duration - 0.25)
+        scale: zoom.to,
+        duration: scene.duration,
+        ease: 'none'
+    }, 0)
+
+    if (transitionIn === 'fade') {
+        timeline.fromTo(
+            video,
+            { opacity: 0 },
+            {
+                opacity: 1,
+                duration: transitionDuration,
+                ease: 'power1.out',
+                immediateRender: false
+            },
+            0
+        )
+    }
+
+    if (transitionIn === 'wipe') {
+        timeline.fromTo(
+            video,
+            {
+                clipPath: 'inset(0% 100% 0% 0%)'
+            },
+            {
+                clipPath: fullFrame,
+                duration: transitionDuration,
+                ease: 'power2.out',
+                immediateRender: false
+            },
+            0
+        )
+    }
+
+    if (transitionOut === 'fade') {
+        timeline.to(video, {
+            opacity: 0,
+            duration: transitionDuration,
+            ease: 'power1.in'
+        }, scene.duration - transitionDuration)
+    }
+
+    if (transitionOut === 'wipe') {
+        timeline.to(video, {
+            clipPath: 'inset(0% 0% 0% 100%)',
+            duration: transitionDuration,
+            ease: 'power2.in'
+        }, scene.duration - transitionDuration)
+    }
 }
 
 async function playScene(index) {
     cancelAnimationFrame(frameId)
-    pauseAudio()
+    
     if (disposed) return
     if (index >= props.trailer.scenes.length) {
+        pauseAudio()
         status.value = 'ended'
         progress.value = 100
         return
@@ -167,12 +226,15 @@ async function playScene(index) {
             return
         }
         status.value = 'playing'
-        playAudio(scene.startAt)
+        if (index === 0) {
+            playAudio(0)
+        }
         updatePlayback()
     } catch (error) {
         if (!disposed) {
             status.value = 'error'
             errorMessage.value = error.message
+            pauseAudio()
         }
     }
 }

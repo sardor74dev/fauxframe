@@ -29,7 +29,10 @@ const imageFilter = computed(() => {
         <img
             :src="imageUrl"
             :alt="trailer.preview.text"
-            :style="{ filter: imageFilter }"
+            :style="{
+                filter: imageFilter,
+                transform: `scale(${trailer.preview.zoom ?? 1})`    
+            }"
             loading="lazy"
             decoding="async"
         />

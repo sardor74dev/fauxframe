@@ -125,6 +125,45 @@ export function generateTrailer({
         }
     })
 
+    const effectsRng = createRng(
+        seed,
+        locale,
+        page,
+        movieIndex,
+        'trailer-effects'
+    )
+
+    const transitions = [
+        'fade',
+        'cut',
+        'wipe'
+    ]
+
+    const zoomModes = [
+        { from: 1, to: 1 },
+        { from: 1, to: 1.15 },
+        { from: 1.15, to: 1 },
+        { from: 1.05, to: 1.2 }
+    ]
+
+    const boundaries = [
+        'fade',
+        ...Array.from(
+            { length: scenes.length - 1 },
+            () => randomItem(effectsRng, transitions)
+        ),
+        'fade'
+    ]
+
+    scenes.forEach((scene, index) => {
+        scene.transitionIn = boundaries[index]
+        scene.transitionOut = boundaries[index + 1]
+
+        scene.zoom = {
+            ...randomItem(effectsRng, zoomModes)
+        }
+    })
+
     const titleScene = scenes[scenes.length - 1]
 
     const previewSecond = Math.round(
@@ -132,17 +171,41 @@ export function generateTrailer({
         titleScene.duration * titleScene.playbackRate / 2
     )
 
+    const previewProgress = Math.max(
+        0,
+        Math.min(
+            1,
+            (previewSecond - titleScene.startTime) /
+            (titleScene.duration * titleScene.playbackRate)
+        )
+    )
+
+    const previewZoom =
+        titleScene.zoom.from +
+        (titleScene.zoom.to - titleScene.zoom.from) * previewProgress
+
     const preview = {
         imageUrl:
             `/media/previews/clip-${titleScene.clipId}-${previewSecond}.jpg`,
         text: titleScene.text,
-        filter: titleScene.filter
+        filter: titleScene.filter,
+        zoom: previewZoom
     }
+
+    const audioRng = createRng(
+        seed,
+        locale,
+        page,
+        movieIndex,
+        'trailer-audio'
+    )
+
+    const audioUrl = randomItem(audioRng, audioTracks)
 
     return {
         version: 1,
         duration: 9,
-        audioUrl: '/media/audio/fauxframe-dark-01.mp3',
+        audioUrl,
         preview,
         scenes,
         credits: selectedClips.map(clip => ({
@@ -155,3 +218,10 @@ export function generateTrailer({
         }))
     }
 }
+
+const audioTracks = JSON.parse(
+    readFileSync(
+        new URL('../data/audioManifest.json', import.meta.url),
+        'utf8'
+    )
+)

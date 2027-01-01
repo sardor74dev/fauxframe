@@ -13,6 +13,13 @@ const media = JSON.parse(
     )
 )
 
+const captionLocales = JSON.parse(
+    readFileSync(
+        new URL('../data/trailerLocales.json', import.meta.url),
+        'utf8'
+    )
+)
+
 const animations = [
     'fade',
     'zoom',
@@ -29,37 +36,6 @@ const filters = [
 ]
 
 const speeds = [0.85, 1, 1.15]
-
-const texts = {
-    en_US: {
-        intros: [
-            'COMING SOON',
-            'THIS FALL',
-            'THIS SUMMER',
-            'THIS WINTER'
-        ],
-        hooks: [
-            'NOTHING IS AS IT SEEMS',
-            'BEYOND THE UNKNOWN',
-            'EVERYTHING WILL CHANGE',
-            'THERE IS NO WAY BACK'
-        ]
-    },
-    de_DE: {
-        intros: [
-            'DEMNÄCHST',
-            'DIESEN HERBST',
-            'DIESEN SOMMER',
-            'DIESEN WINTER'
-        ],
-        hooks: [
-            'NICHTS IST, WIE ES SCHEINT',
-            'JENSEITS DES UNBEKANNTEN',
-            'ALLES WIRD SICH ÄNDERN',
-            'ES GIBT KEIN ZURÜCK'
-        ]
-    }
-}
 
 export function generateTrailer({
     seed,
@@ -88,7 +64,7 @@ export function generateTrailer({
         return pool.splice(index, 1)[0]
     })
 
-    const dictionary = texts[locale] || texts.en_US
+    const dictionary = captionLocales[locale] || captionLocales.en_US
 
     const sceneTexts = [
         randomItem(rng, dictionary.intros),

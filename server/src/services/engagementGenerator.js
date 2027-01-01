@@ -42,27 +42,39 @@ export function generateEngagement({
         reviewsAverage
     )
 
-    const reviews = Array.from(
-        { length: reviewCount },
-        (_, index) => {
+    const reviewGroups = Object.values(config.reviewGroups)
+    const usedReviewTexts = new Set()
+    const reviews = []
+
+    for (let index = 0; index < reviewCount; index += 1) {
+        let text
+        let attempt = 0
+
+        do {
             const rng = createRng(
                 seed,
                 locale,
                 page,
                 movieIndex,
                 'review',
-                index
+                index,
+                attempt
             )
 
-            const opening = randomItem(rng, config.openings)
-            const comment = randomItem(rng, config.comments)
+            const group = randomItem(rng, reviewGroups)
+            const opening = randomItem(rng, group.openings)
+            const comment = randomItem(rng, group.comments)
 
-            return {
-                id: index + 1,
-                text: `${opening} ${comment}`
-            }
-        }
-    )
+            text = `${opening} ${comment}`
+            attempt += 1
+        } while (usedReviewTexts.has(text))
+
+        usedReviewTexts.add(text)
+        reviews.push({
+            id: index + 1,
+            text
+        })
+    }
 
     return {
         likes,

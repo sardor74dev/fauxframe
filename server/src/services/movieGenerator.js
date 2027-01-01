@@ -41,10 +41,19 @@ export function generateMovie({ seed, locale, page, movieIndex }) {
         randomInt(rng, 0, 0xffffffff)
     ])
 
-    const pattern = randomItem(rng, config.titlePatterns)
-    const word = randomItem(rng, config.titleWords)
+    const family = randomItem(rng, config.titleFamilies)
+    const pattern = randomItem(rng, family.patterns)
+    const title = pattern.replace(/\{(\w+)\}/g, (_, poolName) => {
+        const pool = family[poolName]
 
-    const title = pattern.replace('{word}', word)
+        if (!Array.isArray(pool) || pool.length === 0) {
+            throw new Error(
+                `Missing title vocabulary pool "${poolName}" for ${locale}`
+            )
+        }
+
+        return randomItem(rng, pool)
+    })
 
     const genre = randomItem(rng, config.genres)
     const year = randomInt(rng, 1980, 2026)

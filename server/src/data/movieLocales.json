@@ -1,88 +1,648 @@
 {
-    "en_US": {
-        "fakerLocales": ["en_US", "en", "base"],
-        "genres": [
-            "Action",
-            "Adventure",
-            "Comedy",
-            "Drama",
-            "Horror",
-            "Mystery",
-            "Science Fiction",
-            "Thriller",
-            "Romance",
-            "Fantasy"
+  "en_US": {
+    "fakerLocales": ["en_US", "en", "base"],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Drama",
+      "Horror",
+      "Mystery",
+      "Science Fiction",
+      "Thriller",
+      "Romance",
+      "Fantasy"
+    ],
+    "titleFamilies": [
+      {
+        "patterns": ["{first} {second}", "The {first} {second}"],
+        "first": [
+          "Borrowed", "Quiet", "Copper", "Weightless", "Unfinished",
+          "Invisible", "Velvet", "Restless", "Paper", "Familiar",
+          "Distant", "Strange", "Blue", "Broken", "Brass", "Sleeping",
+          "Hollow", "Electric", "Ordinary", "Wild", "Tender", "Winter",
+          "Hidden", "Fevered"
         ],
-        "titlePatterns": [
-            "The Last {word}",
-            "Beyond the {word}",
-            "Into the {word}",
-            "Echoes of the {word}",
-            "Return to the {word}",
-            "The Forgotten {word}",
-            "The Silent {word}",
-            "Shadows of the {word}"
+        "second": [
+          "Weather", "Arithmetic", "Postcards", "Orchard", "Static",
+          "Latitude", "Fireworks", "Inheritance", "Daylight", "Grammar",
+          "Silence", "Birdsong", "Alibi", "Weathercock", "Wildflowers",
+          "Frequency", "Blueprints", "Undertow", "Honeymoon", "Footnotes",
+          "Tidewater", "Compass", "Afterglow", "Small Hours"
+        ]
+      },
+      {
+        "patterns": ["Between {first} and {second}", "Somewhere Between {first} and {second}"],
+        "first": [
+          "Two Departures", "Salt and Snow", "The First Train", "A Summer Storm",
+          "Paper Moons", "Old Friends", "A Borrowed Name", "The River Road",
+          "Good Intentions", "The Orchard Gate", "Morning and Midnight",
+          "A Houseboat", "The City Limits", "One More Song", "A Quiet Promise",
+          "Lost Weekends", "The Open Sea", "Two Blue Rooms", "A Distant Signal",
+          "The County Line", "Small Mercies", "A Winter Garden", "The Long Way",
+          "A Photograph"
         ],
-        "titleWords": [
-            "Horizon",
-            "Storm",
-            "Empire",
-            "Night",
-            "World",
-            "City",
-            "Frontier",
-            "Ocean",
-            "Valley",
-            "Kingdom",
-            "Dream",
-            "Signal",
-            "Journey",
-            "Island",
-            "Memory"
+        "second": [
+          "Portland", "the open sea", "a borrowed car", "June", "the old theater",
+          "the county line", "a houseboat", "the midnight train", "two coast towns",
+          "the orchard gate", "the last ferry", "a family secret", "the radio tower",
+          "a winter garden", "the next county", "a quiet promise", "the river road",
+          "a distant station", "the blue motel", "Sunday morning", "the northbound bus",
+          "a stranger's porch", "the city limits", "the empty fairground"
+        ]
+      },
+      {
+        "patterns": ["{first} and the {second}", "{first} Meets the {second}"],
+        "first": [
+          "Mara", "Elliot", "June", "Cal", "Nora", "Felix", "Iris", "Theo",
+          "Sadie", "Miles", "Ruth", "Oscar", "Lena", "Wes", "Cleo", "Jonah",
+          "Tess", "Arthur", "Mae", "Hollis", "Kit", "Della", "Robin", "Abel"
         ],
-        "label": "English (USA)"
-    },
-    "de_DE": {
-        "fakerLocales": ["de", "en", "base"],
-        "genres": [
-            "Action",
-            "Abenteuer",
-            "Komödie",
-            "Drama",
-            "Horror",
-            "Mystery",
-            "Science-Fiction",
-            "Thriller",
-            "Romanze",
-            "Fantasy"
+        "second": [
+          "Night Clerk", "Mapmaker", "Houseguest", "Weather Station", "River Pilot",
+          "Clockmaker", "Wedding Singer", "Missing Neighbor", "Old Lighthouse",
+          "Town Historian", "Traveling Circus", "False Alarm", "Paper Crown",
+          "Wrong Address", "Last Passenger", "Blue Bicycle", "Quiet Stranger",
+          "Local Astronomer", "Borrowed Dog", "Empty Ballroom", "Lost Orchestra",
+          "Mayor's Ghost", "Night Gardener", "Small-Town Mayor"
+        ]
+      },
+      {
+        "patterns": ["At {first}, {second}", "By {first}, {second}"],
+        "first": [
+          "2:17 A.M.", "the First Snow", "High Tide", "Closing Time",
+          "the Blue Hour", "the Last Bell", "the Summer Solstice",
+          "a Quarter to Three", "the Final Stop", "Sunday at Dawn",
+          "the Longest Night", "the Morning Train", "a Certain September",
+          "the Power Outage", "the End of August", "the First Thaw",
+          "the Hotel Checkout", "the Town Parade", "Midnight", "the Second Alarm",
+          "the Last Call", "the Harvest Moon", "the School Reunion", "the Rain"
         ],
-        "titlePatterns": [
-            "Das Geheimnis {word}",
-            "Jenseits {word}",
-            "Im Schatten {word}",
-            "Das Echo {word}",
-            "Am Ende {word}",
-            "Die Rückkehr {word}",
-            "Die Farbe {word}",
-            "Die Stimme {word}"
+        "second": [
+          "the house began to sing", "everybody changed their story",
+          "the lights came on by themselves", "a stranger asked for directions",
+          "the river gave something back", "the town forgot its own name",
+          "the last guest checked in", "someone answered the disconnected phone",
+          "the missing boat returned", "the orchestra played one more song",
+          "the old theater opened its doors", "a photograph appeared on the doorstep",
+          "the road ended at the water", "nobody remembered the wedding",
+          "the lighthouse went dark", "the neighbors packed their bags",
+          "the radio called her by name", "the doors would not open",
+          "the train stopped between stations", "the family gathered again",
+          "the storm changed direction", "the clock began to run backward",
+          "a second moon rose", "the whole street fell quiet"
+        ]
+      },
+      {
+        "patterns": ["The {first} of {second}", "The {first} for {second}"],
+        "first": [
+          "Portrait", "Map", "Promise", "Key", "Diary", "Invitation",
+          "Witness", "Recipe", "Photograph", "Contract", "Perfume",
+          "Inheritance", "Cure", "Alibi", "House", "Theory", "Sonata",
+          "Debt", "Letter", "Garden", "Mirror", "Dream", "Storm", "Apology"
         ],
-        "titleWords": [
-            "der Nacht",
-            "der Stille",
-            "des Horizonts",
-            "des Sturms",
-            "der Stadt",
-            "der Wüste",
-            "des Winters",
-            "der Zukunft",
-            "der Vergangenheit",
-            "des Meeres",
-            "der Insel",
-            "des Königreichs",
-            "der Erinnerung",
-            "der Dunkelheit",
-            "des Traums"
+        "second": [
+          "a Vanishing Town", "Tomorrow", "the Missing", "a Faraway Sister",
+          "the Quietest Room", "a Borrowed Summer", "the Other Shore",
+          "No Fixed Address", "the Last Dance", "a Stranger's Life",
+          "the Forgotten Station", "Every Lost Thing", "a Small Disaster",
+          "the Longest Winter", "a Blue Afternoon", "the Open Window",
+          "the Family Upstairs", "a Different Century", "the Unwritten Rule",
+          "the End of the Road", "a Second Chance", "the Weather",
+          "an Empty House", "the Night Shift"
+        ]
+      },
+      {
+        "patterns": ["{first} Named {second}", "{first} Called {second}"],
+        "first": [
+          "A Cartographer", "An Astronomer", "A Night Porter", "An Archivist",
+          "A Locksmith", "An Etiquette Coach", "A Wedding Singer",
+          "A County Clerk", "An Amateur Detective", "A Weather Reporter",
+          "A Lighthouse Keeper", "An Oceanographer", "A Retired Magician",
+          "A House Painter", "An Inheritance Lawyer", "A Radio Host",
+          "A Traveling Nurse", "An Escape Artist", "A Local Historian",
+          "A Train Conductor", "An Art Restorer", "A Quiet Neighbor",
+          "A Failed Inventor", "An Unlikely Heiress"
         ],
-        "label": "German (Germany)"
-    }
+        "second": [
+          "Nora", "the Sea", "Tomorrow", "No One", "Evelyn", "June",
+          "the Wrong Name", "a Small Town", "Marlowe", "the North Wind",
+          "Grace", "the Missing Hour", "Ada", "the Blue Room", "Ellis",
+          "a Better Life", "the Last Passenger", "Ruth", "the Moon",
+          "a Different Story", "Clementine", "the Quiet Part", "Iris", "Home"
+        ]
+      },
+      {
+        "patterns": ["The {first} Who {second}", "The {first} That {second}"],
+        "first": [
+          "Passenger", "Librarian", "Weather Clerk", "Violinist", "Caregiver",
+          "Conductor", "Houseguest", "Cartographer", "Gardener", "Witness",
+          "Night Watchman", "Wedding Planner", "Roommate", "Astronomer",
+          "Bookkeeper", "Stagehand", "Mail Carrier", "Visitor", "Runaway",
+          "Caretaker", "Pianist", "Neighbor", "Archivist", "Boatbuilder"
+        ],
+        "second": [
+          "kept the spare key", "remembered the wrong summer",
+          "heard the ocean indoors", "never came home", "wrote to the moon",
+          "hid the family portrait", "could not forget Tuesday",
+          "left the porch light on", "found a second map",
+          "learned to speak with birds", "waited for the next train",
+          "took the long way around", "saw the town disappear",
+          "saved every unanswered letter", "turned the music off",
+          "went looking for the weather", "knew the ending already",
+          "borrowed a stranger's name", "opened the wrong door",
+          "followed the river north", "called from an empty room",
+          "kept a room for the lost", "came back before dawn",
+          "made a home of the station"
+        ]
+      },
+      {
+        "patterns": ["A Message from {first} to {second}", "The Signal Between {first} and {second}"],
+        "first": [
+          "the Far Side of Europa", "a Quiet Moon", "the Last Earth Station",
+          "a Colony Beneath the Ice", "the Red Planet", "the Edge of the Map",
+          "a Sleeping Satellite", "the Dark Side of Morning",
+          "an Unmarked Spaceport", "the Year 2149", "a Distant Outpost",
+          "the Uninhabited Ring", "a Ship with No Crew", "the Outer Reaches",
+          "the Other Side of Mars", "a Lost Navigation Beacon",
+          "the Empty Observatory", "a Borrowed Spacesuit", "the Lunar Garden",
+          "a Silent Research Vessel", "the New Horizon", "an Unknown Orbit",
+          "the City Under Glass", "a Planet Called Elsewhere"
+        ],
+        "second": [
+          "the Last Colony", "Earth", "a Missing Pilot", "Tomorrow",
+          "the Sleeping Crew", "a Child on the Moon", "the Old Home",
+          "the Search Party", "a Stranger in Orbit", "the First Garden",
+          "the Unsent Crew", "a Ship Called Mercy", "the Darkened City",
+          "the People Left Behind", "the Rescue Fleet", "a Lost Generation",
+          "the New Arrivals", "the Station Below", "the Absent Captain",
+          "a Different Earth", "the Last Lighthouse", "the Ones Who Stayed",
+          "the Unmapped Coast", "the Night Shift"
+        ]
+      },
+      {
+        "patterns": ["My {first} Is {second}", "Our {first} Was {second}"],
+        "first": [
+          "Landlord", "Dentist", "Roommate", "Wedding Planner", "Houseboat",
+          "Family Doctor", "Next-Door Neighbor", "Town Librarian", "Mail Carrier",
+          "Favorite Aunt", "Dog Walker", "Book Club", "Oldest Cousin",
+          "Building Manager", "New Therapist", "Houseplant", "Local Mayor",
+          "Bicycle Mechanic", "Guidance Counselor", "Uncle's Band",
+          "Night Concierge", "Former Babysitter", "Quietest Friend", "Piano Teacher"
+        ],
+        "second": [
+          "a Retired Astronaut", "in Witness Protection", "an Amateur Medium",
+          "a Lighthouse Keeper", "Never Home", "a Professional Alibi",
+          "a Time-Traveling Chef", "the Town's Only Detective",
+          "a Very Small Country", "Afraid of Pigeons", "a Famous Magician",
+          "in Love with the Weather", "a Missing Person", "a Secret Agent",
+          "a Part-Time Ghost", "the Mayor's Twin", "a Terrible Spy",
+          "an Unlicensed Pilot", "a Remarkable Pianist", "a Traveling Poet",
+          "the Last Honest Person", "a Former Child Star",
+          "a Boat with No Name", "the Wrong Address"
+        ]
+      },
+      {
+        "patterns": ["{first} in {second}", "A Promise Between {first} and {second}"],
+        "first": [
+          "A Love Letter", "One More Dance", "The Unfinished Waltz",
+          "A Borrowed Heart", "Sunday's Apology", "A Quiet Affair",
+          "The Longest Kiss", "A Small Wedding", "Two Winter Coats",
+          "A Familiar Stranger", "The Red Umbrella", "An Honest Mistake",
+          "A Summer Goodbye", "The Last Slow Song", "A House for Two",
+          "A Second First Date", "The Blue Photograph", "A Brief Reunion",
+          "The Other Valentine", "A Promise Kept", "A Different Kind of Home",
+          "An Almost Marriage", "A Letter Never Sent", "The Good Part"
+        ],
+        "second": [
+          "a Snowbound Village", "the Last Bus", "a Borrowed Apartment",
+          "the Rainy Season", "a Seaside Hotel", "the Wrong Wedding",
+          "a Family Restaurant", "the County Fair", "a Small Town",
+          "the Northbound Train", "an Empty Ballroom", "the Orchard",
+          "a City in August", "the Neighboring Table", "a Second Chance",
+          "the Holiday Rush", "the Blue Hour", "an Old Record Shop",
+          "a Quiet Harbor", "the Guest Room", "a Sunday Market",
+          "the Long Way Home", "a Winter Garden", "the Morning Ferry"
+        ]
+      },
+      {
+        "patterns": ["The House That {first} Built for {second}", "The House {first} Left for {second}"],
+        "first": [
+          "Evelyn", "the Weather", "a Traveling Family", "No One",
+          "the Oldest Daughter", "a Carpenter from Ohio", "the River",
+          "the Previous Owners", "a Very Patient Ghost", "the Night Clerk",
+          "a Forgotten Architect", "the Neighbor's Son", "the City",
+          "the Last Tenant", "a Girl Called June", "the Housekeeper",
+          "the Wrong Contractor", "a Retired Magician", "the New Mayor",
+          "the Person Upstairs", "a Letter Writer", "the Family Dog",
+          "the Town Historian", "a Stranger at Noon"
+        ],
+        "second": [
+          "the Next Guest", "a Missing Sister", "the Last Train",
+          "the New Neighbors", "Every Lost Thing", "a Runaway Bride",
+          "the Family Upstairs", "an Unfinished Story", "a Quiet Summer",
+          "the People Next Door", "a Traveling Orchestra", "a Second Chance",
+          "the Wrong Heir", "a House Full of Light", "the Night Shift",
+          "an Absent Friend", "the Returning Tide", "a Very Small Dog",
+          "the Future", "the Blue Room", "a Stranger's Name",
+          "the Orchard Keeper", "Nobody at All", "the Longest Winter"
+        ]
+      },
+      {
+        "patterns": ["Thirty Hours in {first}", "Seven Nights at {second}"],
+        "first": [
+          "the Wrong Hotel", "a Moving Train", "the County Fair",
+          "an Empty Airport", "a Houseboat", "the Last Motel",
+          "a Town Without Clocks", "the Wedding Weekend", "a Quiet Island",
+          "the Night Market", "a Borrowed Cabin", "the Bus Depot",
+          "a Family Reunion", "the Winter Carnival", "a Seaside Clinic",
+          "the Old Observatory", "a Closed Museum", "the Northbound Ferry",
+          "the Other Side of Town", "an Unfamiliar Kitchen", "the Last Garden",
+          "a Snowed-In Station", "the Longest Sunday", "a Strange Apartment"
+        ],
+        "second": [
+          "the Blue Motel", "a Lighthouse", "the Wrong Address",
+          "a Wedding Party", "the Old Theater", "a Small Planet",
+          "the Night Train", "a Town Called Mercy", "the Orchard House",
+          "an Empty Ballroom", "the Family Boat", "a Quiet Airport",
+          "the Last Bookshop", "a Winter Garden", "the County Line",
+          "a House Full of Strangers", "the Summer Fair", "a Borrowed Room",
+          "the North Pier", "a Closed Aquarium", "the Other Hotel",
+          "the Old Observatory", "a Snowbound Village", "the River Ferry"
+        ]
+      },
+      {
+        "patterns": ["I Remember {first} in {second}", "A Photograph of {first} at {second}"],
+        "first": [
+          "the Sound of Her Laughter", "a House with Yellow Doors",
+          "the First Day of School", "a Stranger's Umbrella",
+          "the Summer We Stayed", "the Road Behind the Mill",
+          "an Unfinished Song", "the Neighbor's Garden", "a Red Bicycle",
+          "the Town Parade", "the Last Ferry Home", "a Room Full of Windows",
+          "the Shape of the Coast", "a Name on the Mailbox",
+          "the Winter We Left", "the Empty Swimming Pool",
+          "a Face from the Station", "the Dog Who Waited",
+          "the Sound of the Rain", "a Sunday Without Phones",
+          "the Blue Houseboat", "the Longest Afternoon",
+          "the Orchard in October", "the First Snowfall"
+        ],
+        "second": [
+          "the Town Where We Met", "a Hotel near the Harbor",
+          "the Last Day of August", "a House on Juniper Street",
+          "the Night the Power Failed", "a Train Bound for Nowhere",
+          "the Old Swimming Hall", "a Porch above the River",
+          "the Winter Fair", "a Room at the Station",
+          "the Year Everything Changed", "the Other Side of Town",
+          "a Place We Never Named", "the Morning Ferry",
+          "a Road through the Orchard", "the Blue Hour",
+          "a Town without a Cinema", "the County Line",
+          "the Summer Solstice", "a House Full of Guests",
+          "the Sunday Market", "a Closed Amusement Park",
+          "the First Night Home", "a Harbor in Maine"
+        ]
+      }
+    ],
+    "label": "English (USA)"
+  },
+  "de_DE": {
+    "fakerLocales": ["de", "en", "base"],
+    "genres": [
+      "Action",
+      "Abenteuer",
+      "Komödie",
+      "Drama",
+      "Horror",
+      "Mystery",
+      "Science-Fiction",
+      "Thriller",
+      "Romanze",
+      "Fantasy"
+    ],
+    "titleFamilies": [
+      {
+        "patterns": ["{first} und {second}", "{first}: {second}"],
+        "first": [
+          "Mara", "Jonas", "Leni", "Frieda", "Matthias", "Clara", "Emil",
+          "Hannah", "Theo", "Miriam", "Konrad", "Pauline", "Oskar", "Luise",
+          "Nele", "Anton", "Sophie", "Jakob", "Ida", "Moritz", "Tilda",
+          "Valentin", "Maja", "Rafael"
+        ],
+        "second": [
+          "der Uhrmacher", "die blinde Kartografin", "ein stilles Dorf",
+          "das letzte Tanzlokal", "die Frau vom Bahnhof", "ein gelber Koffer",
+          "der fremde Gärtner", "die alte Fähre", "ein falscher Name",
+          "das leere Hotel", "der Mann im Treppenhaus", "eine verschwundene Geige",
+          "die neue Nachbarin", "ein verspäteter Zug", "der junge Fotograf",
+          "die Stimme aus dem Radio", "ein verlorenes Versprechen",
+          "das Haus am Kanal", "der letzte Gast", "eine unerwartete Erbschaft",
+          "die Nachtwache", "ein kleiner Umweg", "der vergessene Schlüssel",
+          "das Mädchen aus dem Norden"
+        ]
+      },
+      {
+        "patterns": ["Die {first} im {second}", "Die {first} am {second}"],
+        "first": [
+          "verlorene Karte", "fremde Besucherin", "blinde Zeugin",
+          "alte Kamera", "verschwundene Tochter", "stumme Pianistin",
+          "rote Laterne", "letzte Fähre", "neue Kollegin", "junge Mutter",
+          "schlafende Stadt", "schwarze Katze", "vergessene Tänzerin",
+          "kleine Rebellin", "offene Tür", "verrückte Erbin", "alte Melodie",
+          "falsche Braut", "reisende Ärztin", "einsame Nachbarin",
+          "geheime Treppe", "fremde Schwester", "stille Zeugin",
+          "verirrte Schauspielerin"
+        ],
+        "second": [
+          "alten Bahnhof", "verlassenen Hotel", "dichten Wald",
+          "stillen Hafen", "kalten Kino", "tiefen Keller",
+          "leeren Wartesaal", "verwaisten Dorf", "fremden Garten",
+          "nächsten Zug", "geschlossenen Museum", "kleinen Theater",
+          "stillgelegten Schwimmbad", "alten Gewächshaus", "schmalen Treppenhaus",
+          "letzten Zimmer", "dunklen Archiv", "einsamen Gasthof",
+          "verregneten Innenhof", "verlorenen Stadtteil", "hellen Wintergarten",
+          "unteren Stockwerk", "alten Planetarium", "kleinen Hafenstadt"
+        ]
+      },
+      {
+        "patterns": ["Der {first} erscheint {second}", "Der {first} verschwindet {second}"],
+        "first": [
+          "stille Zeuge", "letzte Zug", "alte Uhrmacher", "fremde Gast",
+          "junge Pianist", "verlorene Sohn", "blinde Passagier",
+          "reisende Fotograf", "ruhige Hausmeister", "vergessene Kapitän",
+          "neue Nachbar", "müde Kurier", "falsche Erbe", "einsame Gärtner",
+          "schweigsame Kellner", "erste Besucher", "alte Freund",
+          "fremde Musiker", "verschwundene Lehrer", "letzte Tänzer",
+          "unbekannte Vater", "junge Bürgermeister", "stille Chauffeur",
+          "verirrte Wanderer"
+        ],
+        "second": [
+          "am alten Fluss", "im Morgengrauen", "an der letzten Haltestelle",
+          "um Mitternacht", "vor dem verlassenen Tor", "im ersten Schnee",
+          "am kleinen Bahnhof", "vor dem großen Auftritt",
+          "beim ersten Glockenschlag", "am alten Hafen", "vor der Abfahrt",
+          "bei Sonnenaufgang", "im leeren Saal", "vor dem letzten Vorhang",
+          "bei der Rückkehr", "zu Beginn des Winters", "vor der geschlossenen Tür",
+          "am ersten Mai", "am Fähranleger", "mitten im Sturm",
+          "nach dem letzten Tanz", "am Ende des Sommers", "im Abendzug",
+          "zum Jahreswechsel"
+        ]
+      },
+      {
+        "patterns": ["Das {first} von {second}", "Das {first} für {second}"],
+        "first": [
+          "geöffnete Fenster", "verlorene Gepäckstück", "verschwundene Foto",
+          "alte Tonband", "fremde Versprechen", "letzte Telegramm",
+          "schlafende Dorf", "geheime Archiv", "kleine Wunder",
+          "ungeöffnete Paket", "stille Radio", "verlorene Jahr",
+          "blaue Notizbuch", "vergessene Rezept", "falsche Porträt",
+          "stille Konzert", "seltsame Erbe", "offene Geheimnis",
+          "leere Aquarium", "verirrte Kind", "alte Klavier",
+          "verlorene Manuskript", "unbeschriebene Blatt", "unbekannte Lied"
+        ],
+        "second": [
+          "Anna", "Jonas", "Mara", "Leni", "Frieda", "Matthias",
+          "Clara", "Emil", "Hannah", "Theo", "Miriam", "Konrad",
+          "Pauline", "Oskar", "Luise", "Nele", "Anton", "Sophie",
+          "Jakob", "Ida", "Moritz", "Tilda", "Valentin", "Rafael"
+        ]
+      },
+      {
+        "patterns": ["Wenn {first} schweigt und {second} zuhört", "Wenn {first} spricht und {second} schweigt"],
+        "first": [
+          "die Stadt", "der Wald", "das Radio", "der Fluss", "die Fähre",
+          "das Haus", "der Bahnhof", "die alte Uhr", "das Meer",
+          "die Nachbarin", "der Fremde", "das Klavier", "der Garten",
+          "die Nacht", "das Dorf", "die Brücke", "der Leuchtturm",
+          "die Familie", "das Hotel", "der Zug", "die Insel",
+          "die Musik", "das Treppenhaus", "der Winter"
+        ],
+        "second": [
+          "die Erinnerung", "der Fahrgast", "das Kind", "die Kellnerin",
+          "der Gärtner", "das Mädchen", "die alte Dame", "der Musiker",
+          "das Fenster", "die Fremde", "der Hausmeister", "die Besucherin",
+          "das Orchester", "der Nachtportier", "die Tochter", "das Radio",
+          "der Hund", "die Reisende", "das Nachbarhaus", "der Fotograf",
+          "die Pianistin", "das Meer", "der Briefträger", "die Schwester"
+        ]
+      },
+      {
+        "patterns": ["Der Mann, der {first}", "Die Frau, die {second}"],
+        "first": [
+          "jeden Dienstag verschwand", "den Regen hören konnte",
+          "nie über gestern sprach", "alle Namen vergaß",
+          "nachts die Fenster öffnete", "den Bahnhof nie verließ",
+          "Briefe an den Wind schrieb", "die Wahrheit im Radio hörte",
+          "jeden Morgen neu anfing", "die falsche Stadt suchte",
+          "sich an nichts erinnerte", "den Sommer zurückbrachte",
+          "im leeren Kino wohnte", "immer die gleiche Melodie spielte",
+          "den Schatten verlor", "das Meer noch nie gesehen hatte",
+          "alle Türen offen ließ", "den Mond beim Namen rief",
+          "niemanden wiedererkannte", "niemanden gehen ließ",
+          "die Uhr rückwärts stellte", "keine Angst vor dem Winter hatte",
+          "jedes Jahr am selben Ort wartete", "die Stadt verlassen wollte"
+        ],
+        "second": [
+          "jeden Dienstag verschwand", "den Regen hören konnte",
+          "nie über gestern sprach", "alle Namen vergaß",
+          "nachts die Fenster öffnete", "den Bahnhof nie verließ",
+          "Briefe an den Wind schrieb", "die Wahrheit im Radio hörte",
+          "jeden Morgen neu anfing", "die falsche Stadt suchte",
+          "sich an nichts erinnerte", "den Sommer zurückbrachte",
+          "im leeren Kino wohnte", "immer die gleiche Melodie spielte",
+          "den Schatten verlor", "das Meer noch nie gesehen hatte",
+          "alle Türen offen ließ", "den Mond beim Namen rief",
+          "niemanden wiedererkannte", "niemanden gehen ließ",
+          "die Uhr rückwärts stellte", "keine Angst vor dem Winter hatte",
+          "jedes Jahr am selben Ort wartete", "die Stadt verlassen wollte"
+        ]
+      },
+      {
+        "patterns": ["{first} und das Geheimnis im {second}", "{first} und die Wahrheit im {second}"],
+        "first": [
+          "Mara", "Jonas", "Leni", "Frieda", "Matthias", "Clara", "Emil",
+          "Hannah", "Theo", "Miriam", "Konrad", "Pauline", "Oskar", "Luise",
+          "Nele", "Anton", "Sophie", "Jakob", "Ida", "Moritz", "Tilda",
+          "Valentin", "Maja", "Rafael"
+        ],
+        "second": [
+          "alten Koffer", "stillen Hotel", "letzten Zug", "dunklen Keller",
+          "verlassenen Garten", "fremden Zimmer", "kleinen Archiv",
+          "geschlossenen Kino", "verlorenen Dorf", "schmalen Treppenhaus",
+          "alten Schreibtisch", "leeren Wartesaal", "stillgelegten Hafen",
+          "fremden Haus", "dichten Wald", "verwaisten Museum",
+          "letzten Abteil", "kleinen Theater", "vergessenen Bahnhof",
+          "blauen Wintergarten", "stillen Lesesaal", "alten Gewächshaus",
+          "einsamen Gasthof", "verlorenen Stadtteil"
+        ]
+      },
+      {
+        "patterns": ["Das Geheimnis der {first} in {second}", "Die Spur der {first} verschwindet in {second}"],
+        "first": [
+          "verschwundenen Schwester", "schlafenden Stadt", "fremden Zeugin",
+          "verlorenen Gäste", "alten Fotografin", "neuen Nachbarin",
+          "stillen Besucherin", "blauen Fähre", "vergessenen Tochter",
+          "letzten Tänzerin", "verschlossenen Tür", "reisenden Ärztin",
+          "falschen Erbin", "blinden Pianistin", "kleinen Insel",
+          "alten Familie", "unbekannten Sängerin", "stummen Zeugin",
+          "schwarzen Katze", "jungen Lehrerin", "fehlenden Seite",
+          "verspäteten Braut", "fremden Schwester", "stillen Stadt"
+        ],
+        "second": [
+          "Berlin", "Hamburg", "Leipzig", "Bremen", "Dresden", "München",
+          "Köln", "Weimar", "Lübeck", "Graz", "Wien", "Basel",
+          "einem kleinen Dorf", "der Hafenstadt", "einem fremden Land",
+          "dem Norden", "der alten Heimat", "einer Stadt am Meer",
+          "dem Nachbarort", "dem letzten Bahnhof", "einem stillen Tal",
+          "einem Küstenort", "einer Stadt im Süden", "einem verlassenen Hotel"
+        ]
+      },
+      {
+        "patterns": ["Zwölf Minuten bis {first}", "Eine Nacht in {second}"],
+        "first": [
+          "zum Morgengrauen", "zur letzten Fähre", "nach Bremen",
+          "zum alten Bahnhof", "zur Grenze", "nach Mitternacht",
+          "zum letzten Tanz", "zur Rückkehr", "nach Hause",
+          "zum ersten Schnee", "zur Wahrheit", "nach Wien",
+          "zum Ende der Straße", "zur Hochzeit", "nach Hamburg",
+          "zum großen Auftritt", "zur nächsten Stadt", "zum letzten Zug",
+          "nach Leipzig", "zum letzten Vorhang", "zur Morgendämmerung",
+          "nach Norden", "zum ersten Licht", "zur Abfahrt"
+        ],
+        "second": [
+          "Berlin", "Hamburg", "Leipzig", "Bremen", "Dresden", "München",
+          "Köln", "Weimar", "Lübeck", "Graz", "Wien", "Basel",
+          "einem kleinen Dorf", "der Hafenstadt", "einem fremden Land",
+          "einer Stadt im Norden", "der alten Heimat", "einer Stadt am Meer",
+          "dem Nachbarort", "dem letzten Bahnhof", "einem stillen Tal",
+          "einem Küstenort", "einer Stadt im Süden", "einem verlassenen Hotel"
+        ]
+      },
+      {
+        "patterns": ["Mein {first} hält mich für {second}", "Mein {first} nennt mich {second}"],
+        "first": [
+          "neuer Nachbar", "alter Wecker", "Kühlschrank", "Hausarzt",
+          "Klavierlehrer", "Vermieter", "Briefträger", "Hundesitter",
+          "Chef", "Zahnarzt", "Onkel", "Taxifahrer", "Gärtner",
+          "Mitbewohner", "Buchhändler", "Pianist", "Kellner", "Hausmeister",
+          "Cousin", "Friseur", "Nachttisch", "Lieblingsautor",
+          "Fahrradmechaniker", "neuer Therapeut"
+        ],
+        "second": [
+          "einen berühmten Koch", "den Bürgermeister", "eine Fremde",
+          "seinen Hausarzt", "die neue Haushälterin", "einen Einbrecher",
+          "den letzten Fahrgast", "eine Schauspielerin", "seinen Bruder",
+          "den falschen Erben", "eine Wahrsagerin", "die Wetterfee",
+          "einen Geheimagenten", "seine erste Liebe", "den Hausgeist",
+          "eine berühmte Sängerin", "den Nachtportier", "einen Astronauten",
+          "die Nachbarstochter", "einen Detektiv", "den alten Kapitän",
+          "eine Reisende", "den örtlichen Musiker", "einen Zauberer"
+        ]
+      },
+      {
+        "patterns": ["Unter {first} wartet {second}", "Neben {first} wartet {second}"],
+        "first": [
+          "dem alten Dach", "einer blauen Brücke", "dem stillen Balkon",
+          "einem leeren Bahnsteig", "der großen Uhr", "dem letzten Baum",
+          "einer verschlossenen Tür", "dem alten Leuchtturm",
+          "einem fremden Fenster", "der roten Laterne", "dem hohen Fenster",
+          "einer stillen Treppe", "dem kleinen Kino", "der alten Fähre",
+          "einem offenen Koffer", "dem verlassenen Haus", "der letzten Bank",
+          "einem schiefen Weg", "dem blauen Tor", "einer fremden Straße",
+          "dem leeren Hotel", "einem stillen Garten", "der alten Schule",
+          "dem letzten Zug"
+        ],
+        "second": [
+          "die Fremde", "ein verspäteter Fahrgast", "der Gärtner",
+          "eine kleine Familie", "das Mädchen von nebenan", "der Nachtportier",
+          "ein blinder Musiker", "die neue Nachbarin", "ein alter Freund",
+          "die verlorene Tochter", "der letzte Gast", "ein fremder Hund",
+          "die stille Pianistin", "ein müder Kurier", "der Hausmeister",
+          "eine Reisende", "das Orchester", "ein falscher Erbe",
+          "die verschwundene Schwester", "ein kleiner Junge",
+          "der alte Fotograf", "eine unbekannte Sängerin", "das Kind",
+          "ein wartender Kapitän"
+        ]
+      },
+      {
+        "patterns": ["Ein Brief von {first} an {second}", "Das letzte Telegramm zwischen {first} und {second}"],
+        "first": [
+          "Mara", "Jonas", "Leni", "Frieda", "Matthias", "Clara", "Emil",
+          "Hannah", "Theo", "Miriam", "Konrad", "Pauline", "Oskar", "Luise",
+          "Nele", "Anton", "Sophie", "Jakob", "Ida", "Moritz", "Tilda",
+          "Valentin", "Maja", "Rafael"
+        ],
+        "second": [
+          "Mara", "Jonas", "Leni", "Frieda", "Matthias", "Clara", "Emil",
+          "Hannah", "Theo", "Miriam", "Konrad", "Pauline", "Oskar", "Luise",
+          "Nele", "Anton", "Sophie", "Jakob", "Ida", "Moritz", "Tilda",
+          "Valentin", "Maja", "Rafael"
+        ]
+      },
+      {
+        "patterns": ["Fünf Minuten bis {first}", "Ein Schiff für {second}"],
+        "first": [
+          "zum Morgengrauen", "zur letzten Fähre", "nach Bremen",
+          "zum alten Bahnhof", "zur Grenze", "nach Mitternacht",
+          "zum letzten Tanz", "zur Rückkehr", "nach Hause",
+          "zum ersten Schnee", "zur Wahrheit", "nach Wien",
+          "zum Ende der Straße", "zur Hochzeit", "nach Hamburg",
+          "zum großen Auftritt", "zur nächsten Stadt", "zum letzten Zug",
+          "nach Leipzig", "zum letzten Vorhang", "zur Morgendämmerung",
+          "nach Norden", "zum ersten Licht", "zur Abfahrt"
+        ],
+        "second": [
+          "eine verschwundene Familie", "die letzte Fähre", "ein fremdes Dorf",
+          "den Bürgermeister", "eine stille Stadt", "den falschen Erben",
+          "die vergessene Insel", "einen alten Freund", "das Ende der Welt",
+          "eine unbekannte Küste", "den Nachtportier", "die verlorene Tochter",
+          "ein neues Leben", "die andere Seite", "einen blinden Passagier",
+          "das letzte Orchester", "eine kleine Hoffnung", "den alten Kapitän",
+          "die stille Zeugin", "einen langen Abschied", "das offene Meer",
+          "die fremde Schwester", "einen zweiten Versuch", "den letzten Sommer"
+        ]
+      },
+      {
+        "patterns": ["Mein {first} ist heute {second}", "Unser {first} war gestern {second}"],
+        "first": [
+          "Nachbar", "Kühlschrank", "Chef", "Radio", "Hausmeister",
+          "Briefträger", "Hund", "Klavierlehrer", "Fahrrad", "Vermieter",
+          "Onkel", "Taxifahrer", "Gärtner", "Mitbewohner", "Buchhändler",
+          "Wecker", "Cousin", "Friseur", "Lieblingsautor", "Therapeut",
+          "Papagei", "Fahrstuhl", "Pianist", "Kellner"
+        ],
+        "second": [
+          "unsichtbar", "auf dem Amt", "in der Oper", "auf der Flucht",
+          "wieder zu Hause", "ein berühmter Koch", "im falschen Zug",
+          "sehr beleidigt", "ein Geheimagent", "außer Betrieb",
+          "verliebt in den Mond", "nicht zu erreichen", "im Nachbardorf",
+          "ein schlechter Detektiv", "auf Weltreise", "untergetaucht",
+          "ein berühmter Sänger", "leider verschwunden", "in einer Band",
+          "der neue Bürgermeister", "heute sehr still", "ein alter Freund",
+          "bei der Polizei", "ein wenig verwirrt"
+        ]
+      },
+      {
+        "patterns": ["Eine Anleitung zum {first}", "Ein Handbuch für {second}"],
+        "first": [
+          "Überleben", "Vergessen", "Verschwinden", "Wiederkommen",
+          "Zuhören", "Verzeihen", "Lügen", "Ankommen", "Warten",
+          "Entkommen", "Träumen", "Erinnern", "Aufbrechen", "Verirren",
+          "Schweigen", "Neuanfang", "Abschiednehmen", "Staunen",
+          "Loslassen", "Durchhalten", "Umkehren", "Wiedersehen",
+          "Geheimhalten", "Weitermachen"
+        ],
+        "second": [
+          "den langen Heimweg", "verlorene Reisende", "eine zweite Chance",
+          "das Leben auf dem Land", "kleine Katastrophen",
+          "die letzte Fähre", "den Umgang mit Geistern", "späte Hochzeiten",
+          "ein Haus voller Fremder", "den Abschied", "den Winter",
+          "falsche Identitäten", "das Alleinsein", "einen neuen Anfang",
+          "das Wiedersehen", "die Nachtfahrt", "den Familienrat",
+          "unerwartete Erbschaften", "das Warten", "den Umzug",
+          "geheime Nachbarn", "das Leben im Hotel", "die große Flucht",
+          "den letzten Tanz"
+        ]
+      }
+    ],
+    "label": "German (Germany)"
+  }
 }

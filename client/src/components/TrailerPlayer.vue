@@ -58,6 +58,14 @@ function getAudioUrl() {
     return new URL(props.trailer.audioUrl, API_URL).href
 }
 
+function formatTime(seconds) {
+    const wholeSeconds = Math.floor(seconds)
+    const minutes = Math.floor(wholeSeconds / 60)
+    const remainingSeconds = String(wholeSeconds % 60).padStart(2, '0')
+
+    return `${minutes}:${remainingSeconds}`
+}
+
 function waitForEvent(element, event) {
     return new Promise((resolve, reject) => {
         const timeout = setTimeout(() => {
@@ -333,6 +341,14 @@ onBeforeUnmount(() => {
                     {{ activeText }}
                 </h2>
             </div>
+            <div
+                v-if="status === 'loading' || status === 'error'"
+                class="player-state"
+                :role="status === 'error' ? 'alert' : 'status'"
+            >
+                <span v-if="status === 'loading'" class="loading-mark" aria-hidden="true"></span>
+                <span>{{ status === 'loading' ? 'Preparing trailer' : 'Trailer could not be played' }}</span>
+            </div>
             <button
                 v-if="status === 'idle'"
                 type="button"
@@ -343,35 +359,53 @@ onBeforeUnmount(() => {
                 <TrailerPreview :trailer="trailer" />
 
                 <span class="preview-play-icon">
-                    ▶
+                    <span aria-hidden="true">▶</span>
+                    <span>Play trailer</span>
                 </span>
             </button>
         </div>
-        <div class="progress-track">
+        <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Trailer progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-valuenow="Math.round(progress)"
+        >
             <div
                 class="progress-bar"
                 :style="{ width: `${progress}%` }"
             />
         </div>
-        <div class="player-controls">
+        <div class="player-controls" :class="{ idle: status === 'idle' }">
             <button
+                v-if="status !== 'idle'"
+                type="button"
+                class="playback-button"
+                :aria-label="
+                    status === 'playing' ? 'Pause trailer' :
+                    status === 'paused' ? 'Resume trailer' :
+                    status === 'ended' ? 'Replay trailer' :
+                    'Play trailer'
+                "
                 @click="togglePlayback"
                 :disabled="status === 'loading'"
             >
                 {{
                     status === 'playing' ? 'Pause' :
                     status === 'paused' ? 'Resume' :
-                    status === 'loading' ? 'Loading...' :
+                    status === 'loading' ? 'Loading' :
                     status === 'ended' ? 'Replay' :
-                    'Play Trailer'
+                    'Play'
                 }}
             </button>
-            <span>
-                {{ Math.floor(progress / 100 * trailer.duration) }}
-                / {{ trailer.duration }} sec
+            <span class="playback-time" aria-live="off">
+                {{ formatTime(progress / 100 * trailer.duration) }}
+                <span aria-hidden="true">/</span>
+                {{ formatTime(trailer.duration) }}
             </span>
         </div>
-        <p v-if="errorMessage" class="error">
+        <p v-if="errorMessage" class="error-message">
             {{ errorMessage }}
         </p>
     </div>
@@ -380,6 +414,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .trailer-screen {
     position: relative;
+    background: #10100f;
 }
 
 .preview-trigger {
@@ -388,7 +423,7 @@ onBeforeUnmount(() => {
     z-index: 2;
     padding: 0;
     border: none;
-    background: #111;
+    background: #10100f;
     cursor: pointer;
 }
 
@@ -399,16 +434,28 @@ onBeforeUnmount(() => {
 .preview-play-icon {
     position: absolute;
     left: 50%;
-    top: 75%;
+    bottom: 10%;
     transform: translate(-50%, -50%);
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 15px;
+    border: 1px solid rgb(240 238 232 / 55%);
+    background: rgb(16 16 15 / 82%);
+    color: #f0eee8;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: border-color 140ms ease, color 140ms ease;
+}
+
+.preview-trigger:hover .preview-play-icon {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.preview-play-icon span:first-child {
+    font-size: 11px;
 }
 
 .trailer-player {
@@ -437,36 +484,92 @@ video {
     justify-content: center;
     padding: 24px;
     pointer-events: none;
-    background: rgba(0, 0, 0, 0.18);
+    background: rgb(0 0 0 / 18%);
 }
 
 h2 {
-    color: white;
+    color: #f0eee8;
     text-align: center;
-    font-size: clamp(18px, 4vw, 38px);
-    font-weight: 800;
-    letter-spacing: 4px;
-    text-shadow: 0 2px 15px #000;
+    font-family: var(--serif);
+    font-size: clamp(18px, 4vw, 36px);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+}
+
+.player-state {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    background: rgb(16 16 15 / 78%);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.player-state[role="alert"] {
+    color: #f0c1b6;
+}
+
+.loading-mark {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
 }
 
 .progress-track {
-    height: 4px;
-    background: #333;
+    height: 3px;
+    overflow: hidden;
+    background: var(--line-strong);
 }
 
 .progress-bar {
     height: 100%;
-    background: #e5e5e5;
+    background: var(--accent);
 }
 
 .player-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0;
+    min-height: 48px;
+    padding: 8px 0;
 }
 
-.error {
-    color: #ef4444;
+.player-controls.idle {
+    justify-content: flex-end;
+}
+
+.playback-button {
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.playback-button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.playback-time {
+    display: inline-flex;
+    gap: 7px;
+    color: var(--text-subtle);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.error-message {
+    padding: 3px 0 8px;
+    color: var(--danger);
+    font-size: 12px;
+    overflow-wrap: anywhere;
 }
 </style>

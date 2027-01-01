@@ -51,7 +51,7 @@ const imageFilter = computed(() => {
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    background-color: #111;
+    background-color: #10100f;
 }
 
 .trailer-preview img {
@@ -67,17 +67,19 @@ const imageFilter = computed(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    background-color: rgb(0 0 0 / 25%);
+    padding: 18px;
+    background-color: rgb(0 0 0 / 28%);
 }
 
 .preview-title {
-    color: white;
-    font-size: clamp(16px, 2vw, 28px);
-    font-weight: 700;
-    letter-spacing: 3px;
+    max-width: 90%;
+    color: #f0eee8;
+    font-family: var(--serif);
+    font-size: clamp(17px, 2vw, 26px);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    line-height: 1.15;
     text-align: center;
-    text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
     overflow-wrap: anywhere;
 }
 </style>

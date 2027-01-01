@@ -1,6 +1,8 @@
 <script setup>
 import { ref, nextTick, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
+import { filters } from '../utils/trailerVisuals.js'
+import TrailerPreview from './TrailerPreview.vue'
 
 const props = defineProps({
     trailer: {
@@ -23,14 +25,6 @@ const errorMessage = ref('')
 let frameId = null
 let timeline = null
 let disposed = false
-
-const filters = {
-    none: 'none',
-    cold: 'saturate(0.8) hue-rotate(15deg)',
-    warm: 'sepia(0.25) saturate(1.2)',
-    monochrome: 'grayscale(1)',
-    dramatic: 'contrast(1.3) brightness(0.75)'
-}
 
 const audioElement = ref(null)
 
@@ -277,6 +271,19 @@ onBeforeUnmount(() => {
                     {{ activeText }}
                 </h2>
             </div>
+            <button
+                v-if="status === 'idle'"
+                type="button"
+                class="preview-trigger"
+                aria-label="Play trailer"
+                @click="togglePlayback"
+            >
+                <TrailerPreview :trailer="trailer" />
+
+                <span class="preview-play-icon">
+                    ▶
+                </span>
+            </button>
         </div>
         <div class="progress-track">
             <div
@@ -309,6 +316,39 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.trailer-screen {
+    position: relative;
+}
+
+.preview-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 0;
+    border: none;
+    background: #111;
+    cursor: pointer;
+}
+
+.preview-trigger :deep(.trailer-preview) {
+    height: 100%;
+}
+
+.preview-play-icon {
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 70%);
+    color: white;
+    font-size: 18px;
+}
+
 .trailer-player {
     width: 100%;
     max-width: 800px;

@@ -2,6 +2,7 @@
 import { ref, watch, onBeforeUnmount } from 'vue'
 import { useMoviesStore } from '../stores/movies.js'
 import MovieDetails from './MovieDetails.vue'
+import TrailerPreview from './TrailerPreview.vue'
 
 const store = useMoviesStore()
 
@@ -84,6 +85,7 @@ onBeforeUnmount(() => {
                     :aria-expanded="expandedIndex === movie.index"
                     @click="toggleMovie(movie.index)"
                 >
+                    <TrailerPreview :trailer="movie.trailer" />
                     <span class="movie-index">
                         #{{ movie.index }}
                     </span>

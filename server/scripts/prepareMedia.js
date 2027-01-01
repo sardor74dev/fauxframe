@@ -95,6 +95,56 @@ async function getVideo(id) {
     }
 }
 
+async function downloadVideo(video, input, attempts = 3) {
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+        try {
+            const response = await fetch(video.downloadUrl, {
+                headers: {
+                    'User-Agent': USER_AGENT
+                },
+                signal: AbortSignal.timeout(120000)
+            })
+
+            if (!response.ok || !response.body) {
+                const error = new Error(
+                    `Download failed: ${response.status}`
+                )
+
+                error.retryable =
+                    response.status >= 500
+
+                throw error
+            }
+
+            await pipeline(
+                Readable.fromWeb(response.body),
+                createWriteStream(input)
+            )
+
+            return
+
+        } catch (error) {
+            await rm(input, { force: true })
+
+            console.warn(
+                `Download attempt ${attempt}/${attempts} failed:`,
+                error.message
+            )
+
+            if (
+                attempt === attempts ||
+                error.retryable === false
+            ) {
+                throw error
+            }
+
+            await new Promise(resolve =>
+                setTimeout(resolve, attempt * 2000)
+            )
+        }
+    }
+}
+
 async function prepareVideo(id) {
     if (manifest.some(video => video.id === id)) {
         console.log(`Skipping ${id}: already prepared`)
@@ -112,28 +162,20 @@ async function prepareVideo(id) {
     try {
         console.log(`Downloading: ${video.title}`)
 
-        const response = await fetch(video.downloadUrl, {
-            headers: { 'User-Agent': USER_AGENT }
-        })
-
-        if (!response.ok || !response.body) {
-            throw new Error(`Download failed: ${response.status}`)
-        }
-
-        await pipeline(
-            Readable.fromWeb(response.body),
-            createWriteStream(input)
-        )
+        await downloadVideo(video, input)
 
         console.log(`Processing: ${filename}`)
 
         await exec('ffmpeg', [
+            '-nostdin',
             '-i', input,
             '-t', '6',
             '-vf',
             'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30',
             '-c:v', 'libx264',
-            '-crf', '23',
+            '-crf', '25',
+            '-maxrate', '1500k',
+            '-bufsize', '3000k',
             '-preset', 'medium',
             '-pix_fmt', 'yuv420p',
             '-movflags', '+faststart',

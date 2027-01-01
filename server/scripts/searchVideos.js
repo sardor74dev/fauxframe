@@ -1,4 +1,5 @@
 const category = process.argv[2] || 'Videos of mountains'
+const jsonMode = process.argv.includes('--json')
 
 const params = new URLSearchParams({
     action: 'query',
@@ -50,7 +51,9 @@ for (let i = 0; i < 6; i++) {
     continuation = data.continue
 }
 
-console.log(`Fetched ${pages.size} files`)
+if (!jsonMode) {
+    console.log(`Fetched ${pages.size} files`)
+}
 
 const videos = [...pages.values()]
     .map(page => {
@@ -83,14 +86,18 @@ const videos = [...pages.values()]
         ['CC0', 'CC BY 3.0', 'CC BY 4.0'].includes(video.license)
     )
 
-console.table(
-    videos.map(video => ({
-        id: video.id,
-        title: video.title,
-        resolution: `${video.width}x${video.height}`,
-        size: `${(video.size / 1024 / 1024).toFixed(2)} MB`,
-        license: video.license
-    }))
-)
+if (jsonMode) {
+    console.log(JSON.stringify(videos))
+} else {
+    console.table(
+        videos.map(video => ({
+            id: video.id,
+            title: video.title,
+            resolution: `${video.width}x${video.height}`,
+            size: `${(video.size / 1024 / 1024).toFixed(2)} MB`,
+            license: video.license
+        }))
+    )
 
-console.log(`Found ${videos.length} suitable videos`)
+    console.log(`Found ${videos.length} suitable videos`)
+}

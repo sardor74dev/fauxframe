@@ -125,10 +125,25 @@ export function generateTrailer({
         }
     })
 
+    const titleScene = scenes[scenes.length - 1]
+
+    const previewSecond = Math.round(
+        titleScene.startTime +
+        titleScene.duration * titleScene.playbackRate / 2
+    )
+
+    const preview = {
+        imageUrl:
+            `/media/previews/clip-${titleScene.clipId}-${previewSecond}.jpg`,
+        text: titleScene.text,
+        filter: titleScene.filter
+    }
+
     return {
         version: 1,
         duration: 9,
         audioUrl: '/media/audio/fauxframe-dark-01.mp3',
+        preview,
         scenes,
         credits: selectedClips.map(clip => ({
             title: clip.title,
